@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WA Gateway - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="card">
+    <header>
+      <div class="logo">WA</div>
+      <h1>WA Gateway</h1>
+      <span id="badge" class="badge">Menghubungkan...</span>
+    </header>
+
+    <!-- TAMPILAN LOGIN (belum terhubung) -->
+    <section id="view-login">
+      <div class="tabs">
+        <button class="tab active" data-tab="qr">Scan QR</button>
+        <button class="tab" data-tab="pair">Kode Pairing</button>
+      </div>
+
+      <div id="tab-qr" class="tab-body">
+        <div class="qr-box">
+          <img id="qr-img" alt="QR login WhatsApp" hidden>
+          <div id="qr-wait" class="wait"><span class="spinner"></span>
+            <p id="qr-msg">Menyiapkan QR...</p>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Buka WhatsApp di HP</li>
+          <li>Menu <b>Perangkat tertaut</b> &rarr; <b>Tautkan perangkat</b></li>
+          <li>Arahkan kamera ke QR di atas</li>
+        </ol>
+      </div>
+
+      <div id="tab-pair" class="tab-body" hidden>
+        <form id="pair-form">
+          <label for="phone">Nomor WhatsApp</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="6281234567890" autocomplete="off" required>
+          <small>Pakai kode negara (62), tanpa tanda + atau spasi.</small>
+          <button id="pair-btn" type="submit">Dapatkan kode</button>
+        </form>
+        <p id="pair-error" class="error" hidden></p>
+        <div id="pair-result" hidden>
+          <p>Masukkan kode ini di WhatsApp:</p>
+          <div id="pair-code" class="code"></div>
+          <ol class="steps">
+            <li>WhatsApp &rarr; <b>Perangkat tertaut</b> &rarr; <b>Tautkan perangkat</b></li>
+            <li>Pilih <b>Tautkan dengan nomor telepon</b></li>
+            <li>Ketik kode di atas</li>
+          </ol>
+        </div>
+      </div>
+
+      <p id="server-error" class="error" hidden></p>
+    </section>
+
+    <!-- TAMPILAN SETELAH LOGIN -->
+    <section id="view-connected" hidden>
+      <div class="ok-icon">&#10003;</div>
+      <h2>Berhasil terhubung</h2>
+      <dl>
+        <dt>Nama</dt>
+        <dd id="user-name">-</dd>
+        <dt>Nomor</dt>
+        <dd id="user-number">-</dd>
+      </dl>
+      <form id="send-form">
+        <label for="msg-phone">Nomor tujuan</label>
+        <input id="msg-phone" type="tel" inputmode="numeric" placeholder="6281234567890" autocomplete="off" required>
+        <label for="msg-text">Pesan</label>
+        <input id="msg-text" type="text" placeholder="Ketik pesan..." maxlength="1000" autocomplete="off" required>
+        <button id="send-btn" type="submit">Kirim</button>
+      </form>
+      <p id="send-msg" class="hi-msg" hidden></p>
+      <button id="logout-btn" class="danger">Logout</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

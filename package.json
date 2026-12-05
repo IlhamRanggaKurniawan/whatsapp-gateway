@@ -1,0 +1,20 @@
+{
+  "name": "wa-gateway-login",
+  "version": "1.0.0",
+  "description": "Halaman login custom untuk WhatsApp gateway (Baileys)",
+  "type": "module",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.2",
+    "express": "^4.21.0",
+    "pino": "^9.0.0",
+    "qrcode": "^1.5.4"
+  }
+}
